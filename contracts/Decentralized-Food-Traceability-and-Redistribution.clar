@@ -3,6 +3,8 @@
 (define-constant err-not-found (err u101))
 (define-constant err-invalid-status (err u102))
 (define-constant err-expired (err u103))
+(define-constant urgent-expiry-threshold u10)
+(define-constant warning-expiry-threshold u50)
 
 (define-data-var next-food-id uint u1)
 (define-data-var next-donation-id uint u1)
@@ -118,3 +120,26 @@
     (default-to { rating: u0 }
         (map-get? producer-ratings { producer: producer }))
 )
+
+(define-read-only (get-expiry-status (food-id uint))
+    (match (map-get? food-registry { food-id: food-id })
+        food-data (let ((blocks-until-expiry (- (get expiry-date food-data) burn-block-height)))
+            (if (<= blocks-until-expiry urgent-expiry-threshold)
+                "urgent"
+                (if (<= blocks-until-expiry warning-expiry-threshold)
+                    "warning"
+                    "safe")))
+        "not-found"))
+
+(define-read-only (check-food-expiry-status (food-id uint) (threshold uint))
+    (match (map-get? food-registry { food-id: food-id })
+        food-data (and 
+            (is-eq (get status food-data) "available")
+            (<= (- (get expiry-date food-data) burn-block-height) threshold))
+        false))
+
+(define-read-only (is-food-expiring-soon (food-id uint))
+    (check-food-expiry-status food-id urgent-expiry-threshold))
+
+(define-read-only (is-food-warning-expiry (food-id uint))
+    (check-food-expiry-status food-id warning-expiry-threshold))
