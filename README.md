@@ -20,6 +20,7 @@ A blockchain-based solution for tracking food from farm to table while enabling 
 ### Donation System
 - `create-donation`: Initiate food donation
 - `accept-donation`: Accept pending donations
+- `cancel-donation`: Cancel pending donations
 - `get-donation-info`: Get donation details
 
 ### Rating System
@@ -29,6 +30,7 @@ A blockchain-based solution for tracking food from farm to table while enabling 
 ## 📋 Usage
 
 1. Register food items using `register-food`
+2.5 Donors can cancel donations via `cancel-donation` if needed
 2. Create donations with `create-donation`
 3. Recipients can accept donations via `accept-donation`
 4. Track food status and manage inventory

@@ -98,6 +98,15 @@
             (merge donation { status: "accepted" })))
     )
 )
+(define-public (cancel-donation (donation-id uint))
+    (let ((donation (unwrap! (map-get? donations { donation-id: donation-id }) err-not-found)))
+        (asserts! (is-eq (get donor donation) tx-sender) err-owner-only)
+        (asserts! (is-eq (get status donation) "pending") err-invalid-status)
+        (ok (map-set donations
+            { donation-id: donation-id }
+            (merge donation { status: "cancelled" })))
+    )
+)
 
 (define-public (rate-producer (producer principal) (rating uint))
     (begin
