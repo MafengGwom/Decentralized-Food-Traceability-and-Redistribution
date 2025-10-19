@@ -152,3 +152,23 @@
 
 (define-read-only (is-food-warning-expiry (food-id uint))
     (check-food-expiry-status food-id warning-expiry-threshold))
+
+(define-public (batch-register-food (food-list (list 10 { food-type: (string-ascii 64), quantity: uint, expiry-date: uint, location: (string-ascii 64) })))
+    (ok (map batch-register-single food-list)))
+
+(define-private (batch-register-single (food-data { food-type: (string-ascii 64), quantity: uint, expiry-date: uint, location: (string-ascii 64) }))
+    (let ((food-id (var-get next-food-id)))
+        (map-set food-registry
+            { food-id: food-id }
+            {
+                producer: tx-sender,
+                food-type: (get food-type food-data),
+                quantity: (get quantity food-data),
+                production-date: burn-block-height,
+                expiry-date: (get expiry-date food-data),
+                location: (get location food-data),
+                status: "available"
+            }
+        )
+        (var-set next-food-id (+ food-id u1))
+        food-id))
