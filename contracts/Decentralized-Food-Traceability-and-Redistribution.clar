@@ -153,6 +153,16 @@
 (define-read-only (is-food-warning-expiry (food-id uint))
     (check-food-expiry-status food-id warning-expiry-threshold))
 
+(define-public (transfer-food (food-id uint) (new-producer principal))
+    (let ((food (unwrap! (map-get? food-registry { food-id: food-id }) err-not-found)))
+        (asserts! (is-eq (get producer food) tx-sender) err-owner-only)
+        (asserts! (is-eq (get status food) "available") err-invalid-status)
+        (ok (map-set food-registry
+            { food-id: food-id }
+            (merge food { producer: new-producer })))
+    )
+)
+
 (define-public (batch-register-food (food-list (list 10 { food-type: (string-ascii 64), quantity: uint, expiry-date: uint, location: (string-ascii 64) })))
     (ok (map batch-register-single food-list)))
 

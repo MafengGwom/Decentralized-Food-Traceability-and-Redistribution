@@ -16,6 +16,7 @@ A blockchain-based solution for tracking food from farm to table while enabling 
 - `register-food`: Register new food items with type, quantity, and expiry
 - `batch-register-food`: Register multiple food items in a single transaction
 - `update-food-status`: Update status of registered food
+- `transfer-food`: Transfer ownership of food items to new producers
 - `get-food-info`: Retrieve food item details
 
 ### Donation System
