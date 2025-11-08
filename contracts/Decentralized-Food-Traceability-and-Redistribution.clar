@@ -167,18 +167,48 @@
     (ok (map batch-register-single food-list)))
 
 (define-private (batch-register-single (food-data { food-type: (string-ascii 64), quantity: uint, expiry-date: uint, location: (string-ascii 64) }))
-    (let ((food-id (var-get next-food-id)))
-        (map-set food-registry
-            { food-id: food-id }
-            {
-                producer: tx-sender,
-                food-type: (get food-type food-data),
-                quantity: (get quantity food-data),
-                production-date: burn-block-height,
-                expiry-date: (get expiry-date food-data),
-                location: (get location food-data),
-                status: "available"
-            }
-        )
-        (var-set next-food-id (+ food-id u1))
-        food-id))
+     (let ((food-id (var-get next-food-id)))
+         (map-set food-registry
+             { food-id: food-id }
+             {
+                 producer: tx-sender,
+                 food-type: (get food-type food-data),
+                 quantity: (get quantity food-data),
+                 production-date: burn-block-height,
+                 expiry-date: (get expiry-date food-data),
+                 location: (get location food-data),
+                 status: "available"
+             }
+         )
+         (var-set next-food-id (+ food-id u1))
+         food-id))
+
+(define-public (split-food (food-id uint) (split-quantity uint))
+     (let (
+         (food (unwrap! (map-get? food-registry { food-id: food-id }) err-not-found))
+         (new-food-id (var-get next-food-id))
+     )
+         (asserts! (is-eq (get producer food) tx-sender) err-owner-only)
+         (asserts! (is-eq (get status food) "available") err-invalid-status)
+         (asserts! (> split-quantity u0) err-invalid-status)
+         (asserts! (<= split-quantity (get quantity food)) err-invalid-status)
+         (map-set food-registry
+             { food-id: food-id }
+             (merge food { quantity: (- (get quantity food) split-quantity) })
+         )
+         (map-set food-registry
+             { food-id: new-food-id }
+             {
+                 producer: tx-sender,
+                 food-type: (get food-type food),
+                 quantity: split-quantity,
+                 production-date: (get production-date food),
+                 expiry-date: (get expiry-date food),
+                 location: (get location food),
+                 status: "available"
+             }
+         )
+         (var-set next-food-id (+ new-food-id u1))
+         (ok new-food-id)
+     )
+)

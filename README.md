@@ -17,6 +17,7 @@ A blockchain-based solution for tracking food from farm to table while enabling 
 - `batch-register-food`: Register multiple food items in a single transaction
 - `update-food-status`: Update status of registered food
 - `transfer-food`: Transfer ownership of food items to new producers
+- `split-food`: Split food items into smaller portions for flexible distribution
 - `get-food-info`: Retrieve food item details
 
 ### Donation System
@@ -32,11 +33,12 @@ A blockchain-based solution for tracking food from farm to table while enabling 
 ## 📋 Usage
 
 1. Register food items using `register-food` or batch register multiple items with `batch-register-food`
+2. Split food items into smaller portions using `split-food` for targeted redistribution
 2.5 Donors can cancel donations via `cancel-donation` if needed
-2. Create donations with `create-donation`
-3. Recipients can accept donations via `accept-donation`
-4. Track food status and manage inventory
-5. Rate producers to build trust
+3. Create donations with `create-donation`
+4. Recipients can accept donations via `accept-donation`
+5. Track food status and manage inventory
+6. Rate producers to build trust
 
 ## 🔒 Security
 
@@ -44,6 +46,7 @@ A blockchain-based solution for tracking food from farm to table while enabling 
 - Expiration date validation
 - Quantity checks
 - Rating limits
+- Split quantity validation
 
 ## 🤝 Contributing
 
@@ -70,6 +73,7 @@ Key additions:
 - Producer rating mechanism
 - Status management for food items
 - Read-only functions for data retrieval
+- Food splitting functionality for granular distribution
 
 The implementation focuses on essential features while maintaining simplicity and security. All core functionalities have been tested and are ready for review.
 
