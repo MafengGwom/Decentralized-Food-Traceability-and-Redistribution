@@ -212,3 +212,13 @@
          (ok new-food-id)
      )
 )
+
+(define-public (extend-expiry-date (food-id uint) (new-expiry-date uint))
+    (let ((food (unwrap! (map-get? food-registry { food-id: food-id }) err-not-found)))
+        (asserts! (is-eq (get producer food) tx-sender) err-owner-only)
+        (asserts! (> new-expiry-date (get expiry-date food)) err-invalid-status)
+        (ok (map-set food-registry
+            { food-id: food-id }
+            (merge food { expiry-date: new-expiry-date })))
+    )
+)

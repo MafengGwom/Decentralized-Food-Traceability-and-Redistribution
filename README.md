@@ -9,6 +9,7 @@ A blockchain-based solution for tracking food from farm to table while enabling 
 - Producer reputation system
 - Expiration date tracking
 - Location-based redistribution
+- Expiry date extension for food items
 
 ## 🚀 Smart Contract Functions
 
